@@ -1,0 +1,16 @@
+# pair Networks: Replaced 'IndexIgnore *' with 'Options -Indexes' on 09/13/2017
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------------------------------------------------------------
+# dalcor.com — canonical host + HTTPS enforcement
+# Added 2026-08-11. Applies to all subdirectories.
+# ---------------------------------------------------------------
+
+RewriteEngine On
+
+# Send every request to https://dalcor.com in a SINGLE hop.
+# Matches if the request is not HTTPS, OR if it arrived on www.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://dalcor.com%{REQUEST_URI} [R=301,L]
